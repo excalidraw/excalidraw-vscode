@@ -19,14 +19,11 @@ import {
 import { vscode } from "./vscode.ts";
 
 function detectTheme() {
-  switch (document.body.className) {
-    case "vscode-dark":
-      return THEME.DARK;
-    case "vscode-light":
-      return THEME.LIGHT;
-    default:
-      return THEME.LIGHT;
+  if (document.body.classList.contains("vscode-dark")) {
+    return THEME.DARK;
   }
+
+  return THEME.LIGHT;
 }
 
 function useTheme(initialThemeConfig: string) {
